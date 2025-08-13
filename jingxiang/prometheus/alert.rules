@@ -1,0 +1,11 @@
+groups:
+  - name: cpu_alerts
+    rules:
+      - alert: HighCPUUsage
+        expr: 100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[30s])) * 100) > 80
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "CPU 使用率超过 80%"
+          description: "CPU 使用率超过 80% 的阈值。当前值为 {{ $value }}%"

@@ -1,0 +1,5 @@
+template: /usr/local/prometheus-webhook-dingtalk/templates.tmpl
+
+targets:
+  ops_dingding:
+    url: 'https://oapi.dingtalk.com/robot/send?access_token=703f3821e0c781acc1202a5a72709c84826b3f53b22fd037f71a27342012a129'

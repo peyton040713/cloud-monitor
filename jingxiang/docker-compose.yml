@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  prometheus:
+    build:
+      context: ./prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/alert.rules.yml:/etc/prometheus/rules/alert.rules.yml
+    ports:
+      - "9090:9090"
+
+  alertmanager:
+    build:
+      context: ./alertmanager
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    ports:
+      - "9093:9093"
+
+  prometheus-webhook-dingtalk:
+    build:
+      context: ./prometheus-webhook-dingtalk
+    volumes:
+      - ./prometheus-webhook-dingtalk/config.yml:/etc/prometheus-webhook-dingtalk/config.yml
+      - ./prometheus-webhook-dingtalk/templates.tmpl:/etc/prometheus-webhook-dingtalk/templates.tmpl
+    ports:
+      - "8060:8060"
